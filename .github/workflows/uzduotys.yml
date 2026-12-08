@@ -15,3 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Task 3"
+   diegimas:
+     runs-on: ubuntu-latest
+     steps:
+      - run: echo "Idiegta"
