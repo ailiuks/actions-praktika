@@ -6,6 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Vykdomi testai..."
+      exit 1
 
   surinkimas:
     runs-on: ubuntu-latest
