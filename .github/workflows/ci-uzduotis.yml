@@ -1,0 +1,25 @@
+name: CI Uzduotis
+on: push
+
+jobs:
+  testavimas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Nusikopijuoti repozitorija
+        uses: actions/checkout@v6
+
+      - name: Suteikti teises prekiu testui
+        run: chmod +x prekes-testas.sh
+        working-directory: failai/prekes
+
+      - name: Suteikti teises vaisiu testui
+        run: chmod +x vaisiai-testas.sh
+        working-directory: failai/vaisiai
+
+      - name: Paleisti prekiu testus
+        run: ./prekes-testas.sh
+        working-directory: failai/prekes
+
+      - name: Paleisti vaisiu testus
+        run: ./vaisiai-testas.sh
+        working-directory: failai/vaisiai
