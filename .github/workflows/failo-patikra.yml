@@ -1,0 +1,17 @@
+name: Failo patikra
+
+on:
+  push:
+
+jobs:
+  testas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parsisiusti repozitorija
+        uses: actions/checkout@v6
+
+      - name: Suteikti vykdymo teises
+        run: chmod +x failai/failo-patikra.sh failai/failo-patikra-testas.sh
+
+      - name: Paleisti testa
+        run: ./failai/failo-patikra-testas.sh
