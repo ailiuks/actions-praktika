@@ -1,12 +1,12 @@
 name: http statuso patikra
 on: push
 jobs:
-  testas: 
+  testas:
     runs-on: ubuntu-latest
     steps:
       - name: uzkrauna repozitorijos failus
-      - uses: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: leidziam testa
-      - run: ./http-status-testas.sh
-      - working-directory: failai
+        run: ./http-status-testas.sh
+        working-directory: failai
