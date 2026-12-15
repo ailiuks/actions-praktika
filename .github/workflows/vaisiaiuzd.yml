@@ -1,0 +1,17 @@
+name: Vaisiu testas
+on: push
+
+jobs:
+  vaisiai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parsisiųsti repozitoriją
+        uses: actions/checkout@v6
+
+      - name: Suteikti vykdymo teises
+        run: chmod +x vaisiai-testas.sh
+        working-directory: failai/vaisiai
+
+      - name: Paleisti vaisių testą
+        run: ./vaisiai-testas.sh
+        working-directory: failai/vaisiai
