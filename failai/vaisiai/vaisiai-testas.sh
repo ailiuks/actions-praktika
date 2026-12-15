@@ -4,14 +4,14 @@ S=./vaisiai.sh
 PASS=0
 FAIL=0
 
-OUT=$("$S" Obuolys 2>/dev/null)
+OUT=$("$S" Obuolys Burokas 2>/dev/null)
 KODAS=$?
 
-if [ "$OUT" == $'Pasirinktas vaisius: Obuolys' ] && [ "$KODAS" -eq 0 ]; then
-        echo "✅Yra vaisius"
+if [ "$OUT" == $'Pasirinktas vaisius: Obuolys\nPasirinktas vaisius: Burokas' ] && [ "$KODAS" -eq 0 ]; then
+        echo "✅ Du vaisiai"
         PASS=$((PASS + 1))
 else
-        echo "❌ Vaisius (kodas $KODAS): $OUT"
+        echo "❌ Du vaisiai (kodas $KODAS): $OUT"
         FAIL=$((FAIL + 1))
 fi
 
